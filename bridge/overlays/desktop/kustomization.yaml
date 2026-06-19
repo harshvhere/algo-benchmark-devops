@@ -1,0 +1,13 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - ../../base
+patches:
+    - path: app-service.yaml
+    - path: backend-backend-data-persistentVolumeClaim.yaml
+    - path: backend-service.yaml
+    - path: frontend-service.yaml
+    - path: grafana-service.yaml
+    - path: prometheus-service.yaml

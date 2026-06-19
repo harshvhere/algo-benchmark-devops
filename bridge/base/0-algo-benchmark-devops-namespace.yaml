@@ -1,0 +1,8 @@
+#! 0-algo-benchmark-devops-namespace.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Namespace
+metadata:
+    name: algo-benchmark-devops
+    labels:
+        com.docker.compose.project: algo-benchmark-devops

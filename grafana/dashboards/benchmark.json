@@ -1,0 +1,16 @@
+{
+  "title": "Algorithm Benchmark Dashboard",
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Algorithm Execution Time",
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "algorithm_execution_time",
+          "legendFormat": "{{algorithm}} (size: {{input_size}})"
+        }
+      ]
+    }
+  ]
+}

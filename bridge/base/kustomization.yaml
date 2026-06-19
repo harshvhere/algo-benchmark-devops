@@ -1,0 +1,23 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - 0-algo-benchmark-devops-namespace.yaml
+    - app-deployment.yaml
+    - app-expose.yaml
+    - app-service.yaml
+    - backend-backend-data-persistentVolumeClaim.yaml
+    - backend-deployment.yaml
+    - backend-expose.yaml
+    - backend-service.yaml
+    - default-network-policy.yaml
+    - frontend-deployment.yaml
+    - frontend-expose.yaml
+    - frontend-service.yaml
+    - grafana-deployment.yaml
+    - grafana-expose.yaml
+    - grafana-service.yaml
+    - prometheus-deployment.yaml
+    - prometheus-expose.yaml
+    - prometheus-service.yaml

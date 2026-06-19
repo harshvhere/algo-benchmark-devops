@@ -1,0 +1,45 @@
+#! grafana-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: grafana
+    namespace: algo-benchmark-devops
+    labels:
+        com.docker.compose.project: algo-benchmark-devops
+        com.docker.compose.service: grafana
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: algo-benchmark-devops
+            com.docker.compose.service: grafana
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: algo-benchmark-devops
+                com.docker.compose.service: grafana
+                com.docker.compose.network.default: "true"
+        spec:
+            restartPolicy: unless-stopped
+            containers:
+                - name: grafana
+                  image: grafana/grafana:latest
+                  imagePullPolicy: IfNotPresent
+                  ports:
+                    - name: grafana-3000
+                      containerPort: 3000
+                  volumeMounts:
+                    - name: etc-grafana-provisioning
+                      mountPath: /etc/grafana/provisioning
+                    - name: etc-grafana-dashboards
+                      mountPath: /etc/grafana/dashboards
+            volumes:
+                - name: etc-grafana-provisioning
+                  hostPath:
+                    path: C:\Users\visha\OneDrive\Desktop\algo-benchmark-devops\grafana\provisioning
+                - name: etc-grafana-dashboards
+                  hostPath:
+                    path: C:\Users\visha\OneDrive\Desktop\algo-benchmark-devops\grafana\dashboards

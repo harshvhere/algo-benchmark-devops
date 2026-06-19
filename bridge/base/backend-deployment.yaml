@@ -1,0 +1,49 @@
+#! backend-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: backend
+    namespace: algo-benchmark-devops
+    labels:
+        com.docker.compose.project: algo-benchmark-devops
+        com.docker.compose.service: backend
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: algo-benchmark-devops
+            com.docker.compose.service: backend
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: algo-benchmark-devops
+                com.docker.compose.service: backend
+                com.docker.compose.network.default: "true"
+        spec:
+            restartPolicy: unless-stopped
+            containers:
+                - name: benchmark-backend
+                  image: algo-benchmark-devops-backend
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: CORS_ORIGINS
+                      value: "*"
+                  livenessProbe:
+                    exec:
+                        command: ['curl -f http://localhost:8001/health']
+                    periodSeconds: 30
+                    timeoutSeconds: 10
+                    failureThreshold: 3
+                  ports:
+                    - name: backend-8001
+                      containerPort: 8001
+                  volumeMounts:
+                    - name: app-backend
+                      mountPath: /app/backend
+            volumes:
+                - name: app-backend
+                  persistentVolumeClaim:
+                    claimName: backend-backend-data
