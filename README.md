@@ -19,7 +19,7 @@ At its core, AlgoBench PRO allows you to pit different algorithms against each o
 *   **Advanced Benchmarking Engine**:
     *   **Data Distributions**: Test how algorithms perform on different types of data: Random, Sorted, Reverse Sorted, or Nearly Sorted arrays.
     *   **Multi-run Averaging**: To eliminate OS-level noise, the engine runs each algorithm/size combination multiple times and returns the median result.
-    *   **Memory Tracking**: Tracks the peak memory (in KB) used by each algorithm during execution using Python's `tracemalloc`.
+    *   **Memory Tracking**: Tracks the peak memory (in KB) used by each algorithm during execution using Python's `tracemalloc`. 
 *   **AI-Powered Insights**: The system analyzes your benchmark results and provides actionable suggestions:
     *   Estimates the Big-O time complexity (e.g., detecting if an algorithm is scaling quadratically $O(n^2)$ or logarithmically $O(n \log n)$).
     *   Flags performance regressions compared to your previous runs.
